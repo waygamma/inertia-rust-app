@@ -2,6 +2,7 @@
 name = "inertia-rust-app"
 version = "0.1.0"
 edition = "2024"
+default-run = "inertia-rust-app"
 
 [dependencies]
 inertia-laravel-rust = { path = "/Users/w/Documents/github/inertia-laravel-rust" }
