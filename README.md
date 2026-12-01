@@ -79,20 +79,41 @@ Starter aplikasi full-stack ala Laravel berbasis **Rust (Axum)** + **inertia-lar
 │       ├── Layouts/AppLayout.tsx
 │       └── Pages/               # Halaman React (Home, About, Error)
 ├── src/
+│   ├── bin/
+│   │   └── artisan.rs           # CLI generator ala php artisan
 │   ├── cache/mod.rs             # Cache Redis opsional
-│   ├── config/mod.rs            # AppConfig (.env ala Laravel)
+│   ├── config/                  # Konfigurasi modular ala Laravel
+│   │   ├── app.rs
+│   │   ├── cache.rs
+│   │   ├── database.rs
+│   │   ├── filesystems.rs
+│   │   ├── logging.rs
+│   │   ├── session.rs
+│   │   └── mod.rs
 │   ├── controllers/             # Controller Inertia
 │   ├── database/mod.rs          # SQLite pool & auto-migrate
 │   ├── middleware/
 │   │   ├── csrf.rs              # Validasi token CSRF
 │   │   ├── handle_inertia_requests.rs
 │   │   └── security_headers.rs  # Security headers middleware
+│   ├── models/                  # Model & query SQLite (contoh: Note)
+│   │   ├── mod.rs
+│   │   └── note.rs
 │   ├── routes/web.rs            # Definisi route & /health
+│   ├── storage/mod.rs           # Storage service (private & public disk)
 │   ├── app.rs                   # Konfigurasi Inertia & Vite tags
 │   ├── error.rs                 # AppError & 404 handler
-│   ├── state.rs                 # AppState (config, db, cache)
+│   ├── state.rs                 # AppState (config, db, cache, storage)
 │   ├── validation.rs            # ValidatedJson<T>
 │   └── main.rs                  # Entrypoint server Axum
+├── storage/
+│   ├── app/
+│   │   ├── private/             # File privat (disk local)
+│   │   └── public/              # File publik (diakses via /storage)
+│   ├── framework/
+│   │   ├── cache/
+│   │   └── sessions/
+│   └── logs/
 ├── .env.example
 ├── Cargo.toml
 └── package.json
