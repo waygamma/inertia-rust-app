@@ -27,12 +27,17 @@ Starter aplikasi full-stack ala Laravel berbasis **Rust (Axum)** + **inertia-lar
   - Frontend (`resources/js/app.tsx`) otomatis menyertakan header `X-CSRF-TOKEN` pada setiap request Inertia.
   - Request `POST`, `PUT`, `PATCH`, dan `DELETE` tanpa token valid akan ditolak dengan status `403 Forbidden` (perbandingan *constant-time*).
 
-### 3. Konfigurasi Terpusat (`.env` ala Laravel)
-- Dikelola oleh `AppConfig::from_env()` di `src/config/mod.rs` menggunakan `dotenvy`.
+### 3. Konfigurasi Terpusat (`src/config/` & `.env` ala Laravel)
+- Struktur config modular ala Laravel (`src/config/`): `app.rs`, `database.rs`, `cache.rs`, `session.rs`, `filesystems.rs`, `logging.rs`.
 - Variabel koneksi database dan Redis dipisah per field (`DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWORD`, `REDIS_DB`) seperti `.env` Laravel.
 - Template tersedia di `.env.example`.
 
-### 4. Database SQLite & Migrasi (`sqlx`)
+### 4. Storage & Filesystem (`src/storage/` & `storage/`)
+- Struktur folder ala Laravel: `storage/app/private`, `storage/app/public`, `storage/framework/cache`, `storage/framework/sessions`, dan `storage/logs`.
+- Service `Storage` di `src/storage/mod.rs` (`put_private`, `get_private`, `delete_private`, `put_public`, `get_public`, `delete_public`) dengan proteksi *path traversal*.
+- File di `storage/app/public/` otomatis dapat diakses secara publik melalui `/storage/...` (seperti `storage:link` di Laravel).
+
+### 5. Database SQLite & Migrasi (`sqlx`)
 - Pool koneksi SQLite dikelola di `src/database/mod.rs` (`init_pool`).
 - Otomatis membuat direktori database jika belum ada dan menjalankan migrasi dari folder `migrations/` saat startup (`sqlx::migrate!("./migrations")`).
 
@@ -49,6 +54,14 @@ Starter aplikasi full-stack ala Laravel berbasis **Rust (Axum)** + **inertia-lar
 ### 7. Health Check & Branding
 - Endpoint `GET /health` mengembalikan status aplikasi, koneksi SQLite (`database`), dan status Redis (`redis`: `ok` / `degraded` / `disabled`).
 - Favicon SVG perpaduan logo Rust & Laravel di `public/favicon.svg` (disajikan di `/favicon.svg`).
+
+### 9. Models & Artisan CLI (`src/models/` & `src/bin/artisan.rs`)
+- `src/models/` untuk struct data & query `sqlx` (contoh: `Note` dengan `all`, `find`, `create`, `delete`).
+- CLI generator ala Laravel di `src/bin/artisan.rs`:
+  - `cargo run --bin artisan -- make:controller <Nama>`
+  - `cargo run --bin artisan -- make:model <Nama>`
+  - `cargo run --bin artisan -- make:migration <nama>`
+  - `cargo run --bin artisan -- storage:init`
 
 ---
 
